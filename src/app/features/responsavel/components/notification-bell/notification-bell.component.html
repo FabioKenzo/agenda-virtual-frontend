@@ -1,0 +1,106 @@
+<div class="notification-container">
+
+    <!-- Botão do sininho -->
+
+    <button type="button" class="notification-button" [class.active]="painelAberto" (click)="alternarPainel()"
+        [attr.aria-expanded]="painelAberto" aria-label="Abrir notificações">
+
+
+        <i class="bi bi-bell"></i>
+
+        @if (naoLidas > 0) {
+        <span class="notification-badge">
+            {{ naoLidas > 99 ? '99+' : naoLidas }}
+        </span>
+        }
+
+    </button>
+
+    <!-- Painel de notificações -->
+    @if (painelAberto) {
+
+    <div class="notification-panel">
+
+        <div class="notification-header">
+            <h2>Notificações</h2>
+
+            @if (naoLidas > 0) {
+            <button type="button" class="mark-all-button" (click)="marcarTodasComoLidas()">
+                Marcar todas como lidas
+            </button>
+            }
+        </div>
+
+        <!-- Estado de carregamento -->
+        @if (carregando) {
+
+        <div class="notification-state">
+            Carregando notificações...
+        </div>
+
+        } @else if (erro) {
+
+        <div class="notification-state">
+            Não foi possível carregar as notificações.
+        </div>
+
+        } @else {
+
+        <!-- Lista de notificações -->
+        <div class="notification-list">
+
+            @for (notificacao of notificacoes; track notificacao.id) {
+
+            <div class="notification-item" [class.unread]="!notificacao.lida">
+
+                <div class="notification-icon">
+
+                    @if (notificacao.tipo === 'EVENTO') {
+                    <i class="bi bi-calendar-event"></i>
+                    } @else {
+                    <i class="bi bi-megaphone"></i>
+                    }
+
+                </div>
+
+                <div class="notification-info">
+
+                    <strong>{{ notificacao.titulo }}</strong>
+
+                    <p>{{ notificacao.mensagem }}</p>
+
+                    <small>
+                        {{ notificacao.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                    </small>
+
+                    @if (!notificacao.lida) {
+                    <button type="button" class="mark-read-button" (click)="marcarComoLida(notificacao)">
+                        Marcar como lida
+                    </button>
+                    }
+
+                </div>
+
+                @if (!notificacao.lida) {
+                <span class="unread-indicator"></span>
+                }
+
+            </div>
+
+            } @empty {
+
+            <div class="notification-state">
+                Nenhuma notificação por enquanto.
+            </div>
+
+            }
+
+        </div>
+
+        }
+
+    </div>
+
+    }
+
+</div>
