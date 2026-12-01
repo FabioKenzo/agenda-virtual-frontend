@@ -36,6 +36,12 @@
     font-size: 1.7rem;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .btn-menu {
     display: flex;
     align-items: center;
