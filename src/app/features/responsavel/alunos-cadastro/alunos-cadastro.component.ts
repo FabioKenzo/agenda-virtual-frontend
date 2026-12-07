@@ -13,7 +13,7 @@ export class AlunosCadastroComponent {
 
   private readonly fb = inject(FormBuilder).nonNullable;
 
-  readonly turmas = ['G1', 'G2', 'G3', 'G4', 'G5'];
+  readonly turmas = ['G1', 'G2A', 'G2B', 'G2C', 'G3A', 'G3B', 'G4', 'G5'];
 
   readonly dataMaxima = this.formatarDataLocal(new Date());
 
